@@ -5,3 +5,6 @@ __pycache__/
 *.egg-info/
 data/
 *.db.vscode/
+frontend/node_modules/
+frontend/dist/
+.vscode/

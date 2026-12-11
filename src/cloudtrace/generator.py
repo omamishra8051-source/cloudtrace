@@ -59,7 +59,7 @@ class GroundTruth:
     seed: int
     window_start: str
     window_end: str
-    logging_stopped_at: str
+    logging_stopped_at: str | None
     steps: list[AttackStep]
 
 
@@ -365,6 +365,21 @@ class LogGenerator:
             window_end=window_end.isoformat(),
             logging_stopped_at=stop_time.isoformat(),
             steps=steps,
+        )
+        return self.events, truth
+
+    def generate_background(self) -> tuple[list[NormalizedEvent], GroundTruth]:
+        """Generate benign background activity without the fixed attack."""
+        self._background()
+        self.events.sort(key=lambda e: (e.event_time, e.event_id))
+        window_end = self.window_start + timedelta(minutes=self.window_minutes)
+        truth = GroundTruth(
+            run_id=f"seed{self.seed}-background",
+            seed=self.seed,
+            window_start=self.window_start.isoformat(),
+            window_end=window_end.isoformat(),
+            logging_stopped_at=None,
+            steps=[],
         )
         return self.events, truth
 

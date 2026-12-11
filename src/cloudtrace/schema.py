@@ -1,6 +1,7 @@
 """Normalized event model shared by every log source in CloudTrace."""
 
 from __future__ import annotations
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 import hashlib
 import json
@@ -49,6 +50,7 @@ class NormalizedEvent(BaseModel):
     outcome: Outcome = Outcome.UNKNOWN
     raw: dict[str, Any]
     raw_sha256: str = ""
+    provenance: dict[str, Any] = Field(default_factory=dict)
 
     @field_validator("event_time", "ingest_time")
     @classmethod
